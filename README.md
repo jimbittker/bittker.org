@@ -3,7 +3,7 @@
 The Bittker Family Archive: a family tree, records of people and photographs. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
 
 - `data/family.js` holds every person and photo, and the address that relatives email. This is the file to edit.
-- `photos/` holds the pictures.
+- `photos/` holds the pictures, and `records/` the scanned documents.
 - `index.html`, `style.css` and `app.js` are the site itself.
 
 This repository is public, so everything in it can be read by anyone, including older versions of a file.
@@ -33,6 +33,12 @@ For anyone under 70, write `private: true` and leave out dates, story and portra
 ```
 
 `about: true` shows "about 1956", and `date: "August 1967"` shows that text instead of the year. Everything after `title` is optional. For a person's portrait, add `portrait: "photos/ada.jpg"` to their line.
+
+`source` and `url` say where a picture came from and link to it.
+
+## Add a record
+
+Census pages, certificates and other documents go in `records/`, with a line in `records` that has the same fields as a photo.
 
 ## Add a family history
 

@@ -1,5 +1,5 @@
 {
-  const { people, photos, histories = [], email, sample } = window.FAMILY;
+  const { people, photos, records = [], histories = [], email, sample } = window.FAMILY;
   const SITE = "Bittker Family Archive";
   const main = document.getElementById("main");
   const byId = new Map(people.map(p => [p.id, p]));
@@ -13,8 +13,11 @@
   const shortDate = date => (/about|before|after|or/.test(date) ? "c.\u00a0" : "") + yearIn(date);
   const age = p => +(yearIn(p.born) || 9999);
   const childrenOf = p => people.filter(c => c.parents?.includes(p.id)).sort((a, b) => age(a) - age(b));
-  const album = [...photos].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
+  const byYear = list => [...list].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
+  const album = byYear(photos);
+  const papers = byYear(records);
   const photosOf = p => album.filter(f => f.people?.includes(p.id));
+  const recordsOf = p => papers.filter(f => f.people?.includes(p.id));
   const decades = [...new Set(album.map(decade))];
   const surname = p => p.name.split(/\s+/).at(-1);
   const index = [...people].sort((a, b) => surname(a).localeCompare(surname(b)) || a.name.localeCompare(b.name));
@@ -46,6 +49,7 @@
         <li><a href="#tree">Family Tree</a></li>
         <li><a href="#people">People</a> (${people.length})</li>
         ${histories.length ? `<li><a href="#histories">Family Histories</a> (${histories.length})</li>` : ""}
+        ${records.length ? `<li><a href="#records">Records</a> (${records.length})</li>` : ""}
         <li><a href="#photos">Photographs</a> (${photos.length})<br>${decades.map(d => `<a href="#photos-${d}">${d}</a>`).join(" | ")}</li>
       </ul>
       <h2>Contribute</h2>
@@ -98,6 +102,7 @@
       ${details ? `<table class="record">${details}</table>` : ""}
       ${p.story && !p.private ? `<h2>Notes</h2>${paragraphs(p.story)}` : ""}
       ${pictures.length ? `<h2>Photographs</h2>${thumbs(pictures)}` : ""}
+      ${recordsOf(p).length ? `<h2>Records</h2>${recordList(recordsOf(p))}` : ""}
       ${correction(p.name)}`;
   }
 
@@ -119,18 +124,29 @@
     document.getElementById("results").innerHTML = thumbs(list);
   }
 
-  function photo(id) {
-    const i = album.findIndex(f => f.id === id);
-    if (i < 0) return missing();
-    const f = album[i];
-    const step = (g, label) => g ? `<a href="#photo-${esc(g.id)}">${label}</a>` : label;
-    return `<h1>${esc(f.title)}</h1>
-      <p>${step(album[i - 1], "Previous")} | <a href="#photos">All photographs</a> | ${step(album[i + 1], "Next")}</p>
-      ${image(f, 'class="photo"')}
-      <table class="record">${rows([["Date", esc(when(f))], ["Place", esc(f.place)], ["People", known(f.people).map(link).join("<br>")],
-        ["Notes", paragraphs(f.caption)], ["Sent by", esc(f.from)]])}</table>
-      ${correction(`Photograph: ${f.title}`)}`;
+  const recordList = list => `<ul>${list.map(f => `<li><a href="#record-${esc(f.id)}">${esc(f.title)}</a></li>`).join("")}</ul>`;
+
+  function recordsPage() {
+    return `<h1>Records</h1><p>Census pages, certificates and other documents, oldest first.</p>${recordList(papers)}`;
   }
+
+  // One photograph or record, with links to the ones before and after it.
+  function item(list, id, kind, all) {
+    const i = list.findIndex(f => f.id === id);
+    if (i < 0) return missing();
+    const f = list[i];
+    const step = (g, label) => g ? `<a href="#${kind}-${esc(g.id)}">${label}</a>` : label;
+    const source = f.url?.startsWith("https://") ? `<a href="${esc(f.url)}">${esc(f.source)}</a>` : esc(f.source);
+    return `<h1>${esc(f.title)}</h1>
+      <p>${step(list[i - 1], "Previous")} | ${all} | ${step(list[i + 1], "Next")}</p>
+      <a href="${esc(f.src)}">${image(f, 'class="photo"')}</a>
+      <table class="record">${rows([["Date", esc(when(f))], ["Place", esc(f.place)], ["People", known(f.people).map(link).join("<br>")],
+        ["Notes", paragraphs(f.caption)], ["Source", source], ["Sent by", esc(f.from)]])}</table>
+      ${correction(f.title)}`;
+  }
+
+  const photo = id => item(album, id, "photo", '<a href="#photos">All photographs</a>');
+  const record = id => item(papers, id, "record", '<a href="#records">All records</a>');
 
   function historiesPage() {
     return `<h1>Family Histories</h1><ul>${histories.map(h => `<li><a href="#history-${esc(h.id)}">${esc(h.title)}</a></li>`).join("")}</ul>`;
@@ -159,8 +175,8 @@
   const missing = () => `<h1>Page not found</h1><p><a href="#home">Return to the home page</a></p>`;
 
   // Every page has its own #address, so it can be bookmarked or sent.
-  const pages = { home, tree, people: peoplePage, person, histories: historiesPage, history, photos: photosPage, photo, send };
-  const section = { person: "people", photo: "photos", history: "histories" };
+  const pages = { home, tree, people: peoplePage, person, histories: historiesPage, history, photos: photosPage, photo, records: recordsPage, record, send };
+  const section = { person: "people", photo: "photos", record: "records", history: "histories" };
 
   function show() {
     let hash = "home";

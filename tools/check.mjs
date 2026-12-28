@@ -4,12 +4,12 @@ import vm from "node:vm";
 
 const window = {};
 vm.runInNewContext(readFileSync("data/family.js", "utf8"), { window });
-const { people, photos, histories = [], email } = window.FAMILY;
+const { people, photos, records = [], histories = [], email } = window.FAMILY;
 const problems = [];
 const yearIn = date => Number(String(date ?? "").match(/\d{4}/)?.[0]);
 const ids = new Set(people.map(p => p.id));
 
-for (const list of [people, photos]) {
+for (const list of [people, photos, records, histories]) {
   const seen = new Set();
   for (const { id } of list) {
     if (!/^[a-z0-9-]+$/.test(id ?? "")) problems.push(`"${id}": use only a-z, 0-9 and - in an id`);
@@ -34,12 +34,12 @@ for (const p of people) {
   if (p.portrait && !existsSync(p.portrait)) problems.push(`${p.id}: ${p.portrait} does not exist`);
 }
 for (const h of histories) refs(h.id, "people", h.people);
-for (const f of photos) {
+for (const f of [...photos, ...records]) {
   refs(f.id, "people", f.people);
   if (!f.title) problems.push(`${f.id}: needs a title`);
   if (!existsSync(f.src)) problems.push(`${f.id}: ${f.src} does not exist`);
 }
 if (!email) console.log("Note: no email address yet, so the site says one is coming soon");
 
-console.log(problems.length ? problems.join("\n") : `OK: ${people.length} people, ${photos.length} photos`);
+console.log(problems.length ? problems.join("\n") : `OK: ${people.length} people, ${photos.length} photos, ${records.length} records`);
 process.exitCode = problems.length ? 1 : 0;
