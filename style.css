@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #1b1013);
+  --ink: light-dark(#2a1218, #f7eaea);
+  --soft: light-dark(#6e4f57, #cbaeb4);
+  --wine: light-dark(#5c1a2b, #48131f);
+  --pink: light-dark(#f8dfdc, #34191f);
+  --line: light-dark(#c99aa0, #7d4d57);
+  --link: light-dark(#8a1f3a, #ffb3bd);
+  --gold: #f4b13d;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column }
+main { flex: 1; outline: 0 }
+h1, h2, .brand { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(2.1rem, 5vw, 3.25rem) }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem) }
+p { margin: 0; max-width: 62ch }
+a { color: var(--link) }
+img { display: block; max-width: 100%; height: auto }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.band, header, footer, #sample { padding-inline: max(16px, 5vw, (100vw - 1240px) / 2) }
+.band { padding-block: clamp(32px, 5vw, 64px) }
+.stack { display: grid; gap: 20px; align-content: start }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.soft { color: var(--soft) }
+.skip { position: absolute; left: -999px }
+.skip:focus { left: 8px; top: 8px; background: var(--gold); color: #2a1218; padding: 8px 12px; z-index: 2 }
+
+header, footer { background: var(--wine); color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 24px }
+header { padding-block: 6px }
+header a, footer a { color: #fff; min-height: 44px; display: inline-flex; align-items: center }
+nav { display: flex; gap: clamp(14px, 3vw, 28px) }
+nav a, .brand { text-decoration: none }
+nav a[aria-current] { box-shadow: inset 0 -3px var(--gold) }
+.brand { font-size: 1.5rem }
+footer { padding-block: 20px }
+#sample { background: var(--gold); color: #2a1218; padding-block: 8px; font-size: 15px; max-width: none }
+
+.btn, button { font: 600 16px/1.2 Figtree, system-ui, sans-serif; min-height: 44px; padding: 10px 20px; border-radius: 4px; border: 2px solid var(--link); background: none; color: var(--link); text-decoration: none; display: inline-flex; align-items: center; cursor: pointer }
+.btn.main, button.main { background: var(--gold); border-color: var(--gold); color: #2a1218 }
+
+.hero { background: var(--wine); color: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center }
+.hero .btn:not(.main) { color: #fff; border-color: #fff }
+.prints { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px }
+.prints a { grid-column: span 2; background: #fff; padding: 7px 7px 20px; box-shadow: 0 6px 16px #0006 }
+.prints a:nth-child(-n+2) { grid-column: span 3 }
+.prints a:nth-child(odd) { rotate: -1.6deg }
+.prints a:nth-child(even) { rotate: 1.3deg }
+.prints img { width: 100%; aspect-ratio: 4/3; object-fit: cover }
+
+.album { columns: 4 230px; column-gap: 20px }
+.album a { display: block; break-inside: avoid; margin-bottom: 22px; color: inherit; text-decoration: none }
+.album img { width: 100%; background: var(--pink) }
+.album a:hover b { text-decoration: underline }
+.album b, .album span { display: block; line-height: 1.35 }
+.album b { margin-top: 8px; font-weight: 600 }
+.album span { color: var(--soft); font-size: 15px }
+.pink { background: var(--pink) }
+.decades a { font: 1.4rem "Young Serif", Georgia, serif; padding: 8px 4px; margin-right: 16px }
+
+label { display: grid; gap: 6px; font-weight: 600 }
+input, select, textarea { font: 400 16px/1.4 Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 10px 12px; min-height: 44px; width: 100% }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px }
+.add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px) }
+.add ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px }
+.address { font-weight: 600; font-size: 1.2rem; overflow-wrap: anywhere }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 0; padding: 16px; background: var(--pink) }
+
+.card { display: flex; gap: 10px; align-items: center; text-align: left; background: var(--bg); color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px 8px 8px; line-height: 1.25 }
+.card:hover { border-color: var(--link) }
+.card b { display: block; font-weight: 600 }
+.card small { color: var(--soft); font-size: 14px }
+.face { flex: none; width: 44px; height: 44px; border-radius: 3px; object-fit: cover; background: var(--wine); color: #fff; display: grid; place-items: center; font: 1.05rem "Young Serif", Georgia, serif }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px }
+.person { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; background: var(--wine); color: #fff }
+.person a { color: #fff }
+.person .face { width: 100%; height: auto; aspect-ratio: 1; font-size: 4.5rem; background: #0003; border: 7px solid #fff }
+.rels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px }
+.rels h2 { font-size: 1.2rem; margin-bottom: 10px }
+.rels div { display: grid; gap: 10px; align-content: start }
+
+/* The tree: one nested list, drawn top-down on wide screens and as an indented outline on phones. */
+.scroll { overflow-x: auto; padding: 4px 4px 16px }
+.tree, .tree ul { list-style: none; margin: 0; padding: 0 }
+.couple { display: flex; gap: 6px }
+.also { font-size: 14px; display: block }
+.of { font-size: 14px; color: var(--soft) }
+@media (min-width: 761px) {
+  .tree { width: max-content; min-width: 100%; display: flex; justify-content: center }
+  .tree li { display: flex; flex-direction: column; align-items: center; position: relative; padding: 0 9px }
+  .tree ul { display: flex; padding-top: 26px; position: relative }
+  .tree ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 26px; border-left: 2px solid var(--line) }
+  .tree ul > li { padding-top: 26px }
+  .tree ul > li::before { content: ""; position: absolute; top: 0; left: 50%; height: 26px; border-left: 2px solid var(--line) }
+  .tree ul > li::after { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 2px solid var(--line) }
+  .tree ul > li:first-child::after { left: 50% }
+  .tree ul > li:last-child::after { right: 50% }
+  .tree .card { flex-direction: column; text-align: center; padding: 10px; width: 124px; gap: 6px }
+}
+@media (max-width: 760px) {
+  .hero, .add, .filters { grid-template-columns: minmax(0, 1fr) }
+  .person { grid-template-columns: 110px minmax(0, 1fr); align-items: start }
+  .person .face { font-size: 2.4rem; border-width: 4px }
+  .album { columns: 2 140px; column-gap: 14px }
+  .couple { flex-direction: column }
+  .tree ul { margin-left: 14px; border-left: 2px solid var(--line) }
+  .tree ul > li { padding: 12px 0 0 14px; position: relative }
+  .tree ul > li::before { content: ""; position: absolute; left: 0; top: 42px; width: 14px; border-top: 2px solid var(--line) }
+  .tree > li + li { margin-top: 24px }
+}
+@media (max-width: 420px) { nav { width: 100%; justify-content: space-between } }
+
+dialog { border: 0; padding: 0; width: min(1080px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); background: var(--bg); color: var(--ink); border-radius: 4px }
+dialog::backdrop { background: #14060add }
+dialog img { width: 100%; max-height: 62dvh; object-fit: contain; background: #14060a }
+dialog .stack { padding: 20px clamp(16px, 3vw, 32px) 28px; gap: 12px }
+dialog .bar { justify-content: space-between }

@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bittker.org</title>
-<meta name="description" content="bittker.org. A new site is on its way.">
-<style>
-  :root { color-scheme: light dark; --bg: #f4f6f3; --ink: #1d2b26; --soft: #56665f; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #15201c; --ink: #e8efea; --soft: #9db0a7; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; min-height: 100svh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 2rem clamp(1.5rem, 9vw, 9rem);
-    background: var(--bg); color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-  }
-  h1 { margin: 0; font-size: clamp(2.75rem, 11vw, 8rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
-  p { margin: 1.5rem 0 0; font-size: clamp(1.125rem, 2vw, 1.5rem); color: var(--soft); }
-</style>
+<title>The Bittker family</title>
+<meta name="claude:search" content="A family history website with a clickable family tree, a page for each person and a photo album to browse by person or decade. Relatives can prepare an email to send in their own photos. Burgundy album-cover look with white-bordered prints.">
+<meta name="description" content="Photos, stories and the family tree of the Bittker family.">
+<!-- Asks search engines not to list the site. Remove this line to let people find it by searching. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>bittker.org</h1>
-    <p>A new site is on its way.</p>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#home">Bittker</a>
+  <nav aria-label="Main">
+    <a href="#tree">Family tree</a>
+    <a href="#photos">Photos</a>
+    <a href="#add">Add yours</a>
+  </nav>
+</header>
+<p id="sample" hidden>This is a sample family. Every name and picture here is made up, to show how the site will work.</p>
+<main id="main" tabindex="-1"><noscript><div class="band">Please turn on JavaScript to see the family tree and photos.</div></noscript></main>
+<footer><span>The Bittker family</span><a href="#add">Send photos or a correction</a></footer>
+<dialog id="viewer" aria-label="Photo"></dialog>
+<script src="data/family.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

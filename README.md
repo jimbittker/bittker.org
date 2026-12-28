@@ -1,0 +1,37 @@
+# bittker.org
+
+The Bittker family tree and photo album. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
+
+- `data/family.js` holds every person and photo, and the address that relatives email. This is the file to edit.
+- `photos/` holds the pictures.
+- `index.html`, `style.css` and `app.js` are the site itself.
+
+This repository is public, so everything in it can be read by anyone, including older versions of a file.
+
+## Add a person
+
+Add a line to `people` in `data/family.js`:
+
+```js
+{ id: "ada", name: "Ada Sample", born: 1902, died: 1981, parents: ["id", "id"], partners: ["otto"], story: "..." },
+```
+
+`parents` and `partners` use other people's ids. List partners on both people. The tree works out children and siblings.
+
+For anyone alive, write `living: true` and leave out dates.
+
+## Add a photo
+
+1. Shrink it to about 1600 pixels on the long side and save it as a JPEG without its hidden details (phones record where a photo was taken).
+2. Put it in `photos/`.
+3. Add a line to `photos` in `data/family.js`:
+
+```js
+{ id: "lake", src: "photos/lake.jpg", w: 1600, h: 1200, title: "A week at the lake", year: 1956, about: true, place: "...", people: ["walter"], from: "Ivy", caption: "..." },
+```
+
+`about: true` shows "about 1956". Everything after `title` is optional. For a person's portrait, add `portrait: "photos/ada.jpg"` to their line.
+
+## Check it
+
+`node tools/check.mjs` finds misspelled ids, missing pictures and dates on living people. To see the site, open `index.html` in a browser.
