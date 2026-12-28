@@ -1,5 +1,5 @@
 {
-  const { people, photos, email, sample } = window.FAMILY;
+  const { people, photos, histories = [], email, sample } = window.FAMILY;
   const SITE = "Bittker Family Archive";
   const main = document.getElementById("main");
   const byId = new Map(people.map(p => [p.id, p]));
@@ -7,8 +7,12 @@
   const known = ids => (ids || []).map(id => byId.get(id)).filter(Boolean);
   const paragraphs = s => s ? s.split(/\n\s*\n/).map(t => `<p>${esc(t.trim())}</p>`).join("") : "";
   const decade = f => f.year ? `${Math.floor(f.year / 10) * 10}s` : "Undated";
-  const when = f => f.year ? `${f.about ? "about " : ""}${f.year}` : "undated";
-  const childrenOf = p => people.filter(c => c.parents?.includes(p.id)).sort((a, b) => (a.born ?? 9999) - (b.born ?? 9999));
+  const when = f => f.date || (f.year ? `${f.about ? "about " : ""}${f.year}` : "undated");
+  // Dates are written as text ("17 July 1931", "about 1870"). Lists show and sort by the year in them.
+  const yearIn = date => String(date ?? "").match(/\d{4}/)?.[0] ?? "";
+  const shortDate = date => (/about|before|after|or/.test(date) ? "c.\u00a0" : "") + yearIn(date);
+  const age = p => +(yearIn(p.born) || 9999);
+  const childrenOf = p => people.filter(c => c.parents?.includes(p.id)).sort((a, b) => age(a) - age(b));
   const album = [...photos].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
   const photosOf = p => album.filter(f => f.people?.includes(p.id));
   const decades = [...new Set(album.map(decade))];
@@ -18,10 +22,17 @@
   // People marked private are shown by name only, whatever else their entry holds.
   const born = p => p.private ? "" : p.born ?? "";
   const died = p => p.private ? "" : p.died ?? "";
-  const years = p => born(p) || died(p) ? ` (${esc(born(p) || "?")}-${esc(died(p))})` : "";
+  const years = p => {
+    const from = shortDate(born(p));
+    const to = shortDate(died(p));
+    if (yearIn(from) && yearIn(to)) return ` (${esc(from)}-${esc(to)})`;
+    if (yearIn(from)) return ` (b. ${esc(from)})`;
+    return yearIn(to) ? ` (d. ${esc(to)})` : "";
+  };
 
   const link = p => `<a href="#person-${esc(p.id)}">${esc(p.name)}</a>`;
   const mailto = (subject, lines) => esc(`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`);
+  const correction = subject => email ? `<h2>Corrections</h2><p><a href="${mailto(subject, [`About ${subject}:`, "", ""])}">Email an addition or correction</a></p>` : "";
   const rows = list => list.filter(([, value]) => value).map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join("");
   const image = (f, attrs) => `<img src="${esc(f.src)}" alt="${esc(f.title)}" ${attrs}${f.w && f.h ? ` width="${+f.w}" height="${+f.h}"` : ""}>`;
   const thumbs = list => `<div class="thumbs">${list.map(f =>
@@ -34,10 +45,11 @@
       <ul>
         <li><a href="#tree">Family Tree</a></li>
         <li><a href="#people">People</a> (${people.length})</li>
+        ${histories.length ? `<li><a href="#histories">Family Histories</a> (${histories.length})</li>` : ""}
         <li><a href="#photos">Photographs</a> (${photos.length})<br>${decades.map(d => `<a href="#photos-${d}">${d}</a>`).join(" | ")}</li>
       </ul>
       <h2>Contribute</h2>
-      <p>If you have family photographs or a correction, <a href="#send">please send them by email</a>.</p>`;
+      <p>If you have family photographs or a correction, <a href="#send">see how to send them</a>.</p>`;
   }
 
   // Each tree starts with someone who has no recorded parents, and whose partners have none either.
@@ -70,7 +82,7 @@
   function peoplePage() {
     return `<h1>People</h1>
       <table class="index"><thead><tr><th>Name</th><th>Born</th><th>Died</th><th>Photos</th></tr></thead><tbody>${index.map(p =>
-        `<tr><td>${link(p)}</td><td>${esc(born(p))}</td><td>${esc(died(p))}</td><td>${photosOf(p).length || ""}</td></tr>`).join("")}</tbody></table>`;
+        `<tr><td>${link(p)}</td><td>${esc(shortDate(born(p)))}</td><td>${esc(shortDate(died(p)))}</td><td>${photosOf(p).length || ""}</td></tr>`).join("")}</tbody></table>`;
   }
 
   function person(id) {
@@ -79,14 +91,14 @@
     const siblings = people.filter(q => q !== p && q.parents?.some(x => p.parents?.includes(x)));
     const names = list => list.map(link).join("<br>");
     const pictures = photosOf(p);
-    const details = rows([["Born", esc(born(p))], ["Died", esc(died(p))], ["Parents", names(known(p.parents))], ["Siblings", names(siblings)],
+    const details = rows([["Born", esc(born(p))], ["Died", esc(died(p))], ...(p.private ? [] : (p.facts || []).map(([label, value]) => [esc(label), esc(value)])), ["Parents", names(known(p.parents))], ["Siblings", names(siblings)],
       ["Married / partner", names(known(p.partners))], ["Children", names(childrenOf(p))]]);
     return `<h1>${esc(p.name)}</h1>
       ${p.portrait ? `<img class="portrait" src="${esc(p.portrait)}" alt="${esc(p.name)}">` : ""}
       ${details ? `<table class="record">${details}</table>` : ""}
       ${p.story && !p.private ? `<h2>Notes</h2>${paragraphs(p.story)}` : ""}
       ${pictures.length ? `<h2>Photographs</h2>${thumbs(pictures)}` : ""}
-      <h2>Corrections</h2><p><a href="${mailto(`Correction: ${p.name}`, [`About ${p.name}:`, "", ""])}">Email an addition or correction</a></p>`;
+      ${correction(p.name)}`;
   }
 
   function photosPage(from) {
@@ -117,11 +129,25 @@
       ${image(f, 'class="photo"')}
       <table class="record">${rows([["Date", esc(when(f))], ["Place", esc(f.place)], ["People", known(f.people).map(link).join("<br>")],
         ["Notes", paragraphs(f.caption)], ["Sent by", esc(f.from)]])}</table>
-      <p><br><a href="${mailto(`Photograph: ${f.title}`, [`About the photograph "${f.title}":`, "", ""])}">Email an addition or correction</a></p>`;
+      ${correction(`Photograph: ${f.title}`)}`;
+  }
+
+  function historiesPage() {
+    return `<h1>Family Histories</h1><ul>${histories.map(h => `<li><a href="#history-${esc(h.id)}">${esc(h.title)}</a></li>`).join("")}</ul>`;
+  }
+
+  function history(id) {
+    const h = histories.find(x => x.id === id);
+    if (!h) return missing();
+    return `<h1>${esc(h.title)}</h1>${paragraphs(h.text)}
+      ${known(h.people).length ? `<h2>People</h2><p>${known(h.people).map(link).join("<br>")}</p>` : ""}
+      <p><a href="#histories">All family histories</a></p>`;
   }
 
   function send() {
     const questions = ["Who is in the photo (left to right):", "When it was taken:", "Where it was taken:", "Anything else you know about it:", "Your name:"];
+    if (!email) return `<h1>Send Photos</h1><p>Soon you will be able to email your photographs and corrections to this archive. The address will be posted here.</p>
+      <p>In the meantime, please gather what you have. It helps to know:</p><ul>${questions.map(q => `<li>${q.slice(0, -1)}</li>`).join("")}</ul>`;
     return `<h1>Send Photos</h1>
       <p>Attach your photographs to an email and send them to:</p>
       <p><b><a href="${mailto("Photos for the family archive", questions.flatMap(q => [q, ""]))}">${esc(email)}</a></b></p>
@@ -133,8 +159,8 @@
   const missing = () => `<h1>Page not found</h1><p><a href="#home">Return to the home page</a></p>`;
 
   // Every page has its own #address, so it can be bookmarked or sent.
-  const pages = { home, tree, people: peoplePage, person, photos: photosPage, photo, send };
-  const section = { person: "people", photo: "photos" };
+  const pages = { home, tree, people: peoplePage, person, histories: historiesPage, history, photos: photosPage, photo, send };
+  const section = { person: "people", photo: "photos", history: "histories" };
 
   function show() {
     let hash = "home";

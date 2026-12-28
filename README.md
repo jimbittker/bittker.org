@@ -16,6 +16,8 @@ Add a line to `people` in `data/family.js`:
 { id: "ada", name: "Ada Sample", born: 1902, died: 1981, parents: ["id", "id"], partners: ["otto"], story: "..." },
 ```
 
+`born` and `died` are text, so "17 July 1931" and "about 1870" both work. `facts` adds rows to the record, such as `facts: [["Born in", "Rochester"]]`.
+
 `parents` and `partners` use other people's ids. List partners on both people. The tree works out children and siblings.
 
 For anyone under 70, write `private: true` and leave out dates, story and portrait. The site then shows only their name and how they are related.
@@ -30,7 +32,11 @@ For anyone under 70, write `private: true` and leave out dates, story and portra
 { id: "lake", src: "photos/lake.jpg", w: 1600, h: 1200, title: "A week at the lake", year: 1956, about: true, place: "...", people: ["walter"], from: "Ivy", caption: "..." },
 ```
 
-`about: true` shows "about 1956". Everything after `title` is optional. For a person's portrait, add `portrait: "photos/ada.jpg"` to their line.
+`about: true` shows "about 1956", and `date: "August 1967"` shows that text instead of the year. Everything after `title` is optional. For a person's portrait, add `portrait: "photos/ada.jpg"` to their line.
+
+## Add a family history
+
+Add a line to `histories` with an `id`, a `title`, the `text` (a blank line starts a new paragraph) and the `people` it mentions.
 
 ## Check it
 
