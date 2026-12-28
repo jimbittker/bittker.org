@@ -26,8 +26,10 @@ for (const p of people) {
     const q = people.find(x => x.id === id);
     if (q && !q.partners?.includes(p.id)) problems.push(`${p.id} lists ${id} as a partner, but not the other way round`);
   }
-  if (p.living && (p.born || p.died)) problems.push(`${p.id} is living, so leave out their dates: this file is public`);
-  if (!p.living && !p.died) problems.push(`${p.id}: add "died", or "living: true"; use died: "unknown date" if the year is not known`);
+  if (p.private && (p.born || p.died || p.story || p.portrait)) problems.push(`${p.id} is private, so leave out dates, story and portrait: this file is public`);
+  if (!p.private && !p.died && !(p.born <= new Date().getFullYear() - 70)) {
+    problems.push(`${p.id}: add "private: true" if they are under 70, or else a birth or death year`);
+  }
   if (p.portrait && !existsSync(p.portrait)) problems.push(`${p.id}: ${p.portrait} does not exist`);
 }
 for (const f of photos) {

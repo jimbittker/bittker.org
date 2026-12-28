@@ -1,6 +1,6 @@
 # bittker.org
 
-The Bittker family tree and photo album. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
+The Bittker Family Archive: a family tree, records of people and photographs. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
 
 - `data/family.js` holds every person and photo, and the address that relatives email. This is the file to edit.
 - `photos/` holds the pictures.
@@ -18,7 +18,7 @@ Add a line to `people` in `data/family.js`:
 
 `parents` and `partners` use other people's ids. List partners on both people. The tree works out children and siblings.
 
-For anyone alive, write `living: true` and leave out dates.
+For anyone under 70, write `private: true` and leave out dates, story and portrait. The site then shows only their name and how they are related.
 
 ## Add a photo
 
@@ -34,4 +34,4 @@ For anyone alive, write `living: true` and leave out dates.
 
 ## Check it
 
-`node tools/check.mjs` finds misspelled ids, missing pictures and dates on living people. To see the site, open `index.html` in a browser.
+`node tools/check.mjs` finds misspelled ids, missing pictures and private details about people under 70. To see the site, open `index.html` in a browser.
