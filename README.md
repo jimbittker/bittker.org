@@ -1,0 +1,43 @@
+# bittker.org
+
+The Bittker Family Archive: a family tree, records of people and photographs. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
+
+- `data/family.js` holds every person and photo, and the address that relatives email. This is the file to edit.
+- `photos/` holds the pictures.
+- `index.html`, `style.css` and `app.js` are the site itself.
+
+This repository is public, so everything in it can be read by anyone, including older versions of a file.
+
+## Add a person
+
+Add a line to `people` in `data/family.js`:
+
+```js
+{ id: "ada", name: "Ada Sample", born: 1902, died: 1981, parents: ["id", "id"], partners: ["otto"], story: "..." },
+```
+
+`born` and `died` are text, so "17 July 1931" and "about 1870" both work. `facts` adds rows to the record, such as `facts: [["Born in", "Rochester"]]`.
+
+`parents` and `partners` use other people's ids. List partners on both people. The tree works out children and siblings.
+
+For anyone under 70, write `private: true` and leave out dates, story and portrait. The site then shows only their name and how they are related.
+
+## Add a photo
+
+1. Shrink it to about 1600 pixels on the long side and save it as a JPEG without its hidden details (phones record where a photo was taken).
+2. Put it in `photos/`.
+3. Add a line to `photos` in `data/family.js`:
+
+```js
+{ id: "lake", src: "photos/lake.jpg", w: 1600, h: 1200, title: "A week at the lake", year: 1956, about: true, place: "...", people: ["walter"], from: "Ivy", caption: "..." },
+```
+
+`about: true` shows "about 1956", and `date: "August 1967"` shows that text instead of the year. Everything after `title` is optional. For a person's portrait, add `portrait: "photos/ada.jpg"` to their line.
+
+## Add a family history
+
+Add a line to `histories` with an `id`, a `title`, the `text` (a blank line starts a new paragraph) and the `people` it mentions.
+
+## Check it
+
+`node tools/check.mjs` finds misspelled ids, missing pictures and private details about people under 70. To see the site, open `index.html` in a browser.
