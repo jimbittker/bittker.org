@@ -3,6 +3,12 @@ window.FAMILY = {
   // Where relatives send photos and corrections. While this is empty, the site says an address is coming soon.
   email: "",
 
+  // The photograph at the top of the home page.
+  cover: { src: "photos/hudson-river-from-hudson-ny-2024.jpg", w: 2550, h: 1414, alt: "The Hudson River winding past wooded hills, with mountains in the distance", credit: "The Hudson River from Hudson, New York, September 2024" },
+
+  // Photographs shown on the home page, by id. The first is shown large.
+  featured: ["sally-and-richard-wedding-1954", "eli-zelomek-selling-saturday-evening-post", "delores-arnoldi-in-the-cistern-1945", "1967-08-anna-and-sam-steklof-50th-anniversary", "abe-zelomek-portrait-undated"],
+
   // People under 70 are marked private: the site shows only their name and how they are related.
   people: [
     {"id": "yudel", "name": "Yudel Blakharzh", "died": "1912", "partners": ["bella"], "facts": [["Also known as", "Julius; the family later used Bittker"], ["Lived", "Aleksotas, near Kovno (now Kaunas), Lithuania"]], "story": "Yudel and Bella lived in or near Aleksotas, just south of Kovno, from at least the early 1860s. In the records their name is Blakharzh, a word for tinsmith.\n\nThey had six children. All but Keile came to the United States between 1880 and 1892. Besides David they were Elias, Nathan Wolf, Sophie, Keile and Isaac."},

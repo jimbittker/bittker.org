@@ -38,6 +38,10 @@ For anyone under 70, write `private: true` and leave out dates, story and portra
 
 Add a line to `histories` with an `id`, a `title`, the `text` (a blank line starts a new paragraph) and the `people` it mentions.
 
+## Change the home page
+
+In `data/family.js`, `cover` is the large photograph at the top and `featured` lists the ids of the photographs shown below it.
+
 ## Check it
 
 `node tools/check.mjs` finds misspelled ids, missing pictures and private details about people under 70. To see the site, open `index.html` in a browser.
