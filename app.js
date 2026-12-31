@@ -1,6 +1,6 @@
 {
-  const { people, photos, records = [], histories = [], email, sample } = window.FAMILY;
-  const SITE = "Bittker Family Archive";
+  const { people, photos, records = [], histories = [], featured = [], family, cover, email, sample } = window.FAMILY;
+  const SITE = "The Bittker Family";
   const main = document.getElementById("main");
   const byId = new Map(people.map(p => [p.id, p]));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -28,32 +28,35 @@
   const years = p => {
     const from = shortDate(born(p));
     const to = shortDate(died(p));
-    if (yearIn(from) && yearIn(to)) return ` (${esc(from)}-${esc(to)})`;
-    if (yearIn(from)) return ` (b. ${esc(from)})`;
-    return yearIn(to) ? ` (d. ${esc(to)})` : "";
+    if (yearIn(from) && yearIn(to)) return ` <span>${esc(from)}–${esc(to)}</span>`;
+    if (yearIn(from)) return ` <span>born ${esc(from)}</span>`;
+    return yearIn(to) ? ` <span>died ${esc(to)}</span>` : "";
   };
 
   const link = p => `<a href="#person-${esc(p.id)}">${esc(p.name)}</a>`;
   const mailto = (subject, lines) => esc(`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`);
-  const correction = subject => email ? `<h2>Corrections</h2><p><a href="${mailto(subject, [`About ${subject}:`, "", ""])}">Email an addition or correction</a></p>` : "";
+  const correction = subject => email ? `<p class="fix"><a href="${mailto(subject, [`About ${subject}:`, "", ""])}">Email an addition or correction</a></p>` : "";
   const rows = list => list.filter(([, value]) => value).map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join("");
   const image = (f, attrs) => `<img src="${esc(f.src)}" alt="${esc(f.title)}" ${attrs}${f.w && f.h ? ` width="${+f.w}" height="${+f.h}"` : ""}>`;
-  const thumbs = list => `<div class="thumbs">${list.map(f =>
-    `<div><a href="#photo-${esc(f.id)}">${image(f, 'loading="lazy"')}${esc(f.title)}</a><br>${esc(when(f))}</div>`).join("")}</div>`;
+  const shots = list => list.map(f => `<a class="shot" href="#photo-${esc(f.id)}">${image(f, 'loading="lazy"')}<b>${esc(f.title)}</b><span>${esc(when(f))}</span></a>`).join("");
+  const page = (title, body) => `<div class="page"><h1>${esc(title)}</h1>${body}</div>`;
+  const opening = h => esc(h.text.split(/\n\s*\n/)[0]);
+  const cards = list => `<div class="chapters">${list.map(h => `<div><h2><a href="#history-${esc(h.id)}">${esc(h.title)}</a></h2><p>${opening(h)}</p><p><a href="#history-${esc(h.id)}">Read the story</a></p></div>`).join("")}</div>`;
 
   function home() {
-    return `<h1>${SITE}</h1>
-      <p>Family tree, records and photographs of the Bittker family and related families.</p>
-      <h2>Contents</h2>
-      <ul>
-        <li><a href="#tree">Family Tree</a></li>
-        <li><a href="#people">People</a> (${people.length})</li>
-        ${histories.length ? `<li><a href="#histories">Family Histories</a> (${histories.length})</li>` : ""}
-        ${records.length ? `<li><a href="#records">Records</a> (${records.length})</li>` : ""}
-        <li><a href="#photos">Photographs</a> (${photos.length})<br>${decades.map(d => `<a href="#photos-${d}">${d}</a>`).join(" | ")}</li>
-      </ul>
-      <h2>Contribute</h2>
-      <p>If you have family photographs or a correction, <a href="#send">see how to send them</a>.</p>`;
+    const chosen = featured.map(id => album.find(f => f.id === id)).filter(Boolean);
+    const ours = (family?.photos || []).map(id => album.find(f => f.id === id)).filter(Boolean);
+    const picks = chosen.length ? chosen : album.slice(0, 5);
+    return `<section class="cover">${cover ? `<img src="${esc(cover.src)}" alt="${esc(cover.alt)}" width="${+cover.w}" height="${+cover.h}">` : ""}
+        <div class="lead"><h1>${esc(family?.title ?? SITE)}</h1><p>${esc(family?.text ?? "Our family tree, records and photographs, gathered in one place.")}</p></div>${cover?.credit ? `<small>${esc(cover.credit)}</small>` : ""}</section>
+      ${ours.length ? `<section class="band family"><div>${shots(ours.slice(0, 1))}</div>
+        <div><h2>Our family</h2><ul class="names">${known(family.people).map(p => `<li>${link(p)}</li>`).join("")}</ul>${shots(ours.slice(1))}</div></section>` : ""}
+      <section class="band"><div class="head"><h2>Where we come from</h2><a href="#tree">Explore the family tree</a></div>
+        ${cards(histories.slice(0, 3))}${histories.length > 3 ? `<p class="more"><a href="#histories">All ${histories.length} family histories</a></p>` : ""}</section>
+      ${picks.length ? `<section class="band"><div class="head"><h2>From the older albums</h2><a href="#photos">See all ${photos.length} photographs</a></div><div class="spread">${shots(picks)}</div>
+        <p class="decades">${decades.map(d => `<a href="#photos-${d}">${d}</a>`).join("")}</p></section>` : ""}
+      <section class="band woods"><h2>Do you have a photograph to add?</h2>
+        <div><p>Family pictures, names, dates and corrections are all welcome.</p><a class="button" href="#send">How to send them</a></div></section>`;
   }
 
   // Each tree starts with someone who has no recorded parents, and whose partners have none either.
@@ -71,22 +74,20 @@
     const children = path.includes(p.id) ? [] : childrenOf(p);
     const other = c => {
       const parent = partners.length > 1 && known(c.parents).find(q => q.id !== p.id);
-      return parent ? ` [with ${esc(parent.name)}]` : "";
+      return parent ? ` <span>with ${esc(parent.name)}</span>` : "";
     };
-    return `${link(p)}${years(p)}${partners.map(q => ` + ${link(q)}${years(q)}`).join("")}${note}
+    return `${link(p)}${years(p)}${partners.map(q => ` <em>&amp;</em> ${link(q)}${years(q)}`).join("")}${note}
       ${children.length ? `<ul>${children.map(c => `<li>${branch(c, [...path, p.id], other(c))}</li>`).join("")}</ul>` : ""}`;
   }
 
   function tree() {
-    return `<h1>Family Tree</h1>
-      <p>Children are listed under their parents. A plus sign (+) means married or partnered.</p>
-      ${founders().map(p => `<h2>${esc([p, ...known(p.partners)].map(q => q.name).join(" and "))}</h2><ul class="tree"><li>${branch(p)}</li></ul>`).join("")}`;
+    return page("Family tree", `<p>Children are listed under their parents. An ampersand means married or partnered.</p>
+      ${founders().map(p => `<h2>${esc([p, ...known(p.partners)].map(q => q.name).join(" and "))}</h2><ul class="tree"><li>${branch(p)}</li></ul>`).join("")}`);
   }
 
   function peoplePage() {
-    return `<h1>People</h1>
-      <table class="index"><thead><tr><th>Name</th><th>Born</th><th>Died</th><th>Photos</th></tr></thead><tbody>${index.map(p =>
-        `<tr><td>${link(p)}</td><td>${esc(shortDate(born(p)))}</td><td>${esc(shortDate(died(p)))}</td><td>${photosOf(p).length || ""}</td></tr>`).join("")}</tbody></table>`;
+    return page("People", `<table class="index"><thead><tr><th>Name</th><th>Born</th><th>Died</th><th>Photos</th></tr></thead><tbody>${index.map(p =>
+        `<tr><td>${link(p)}</td><td>${esc(shortDate(born(p)))}</td><td>${esc(shortDate(died(p)))}</td><td>${photosOf(p).length || ""}</td></tr>`).join("")}</tbody></table>`);
   }
 
   function person(id) {
@@ -97,20 +98,18 @@
     const pictures = photosOf(p);
     const details = rows([["Born", esc(born(p))], ["Died", esc(died(p))], ...(p.private ? [] : (p.facts || []).map(([label, value]) => [esc(label), esc(value)])), ["Parents", names(known(p.parents))], ["Siblings", names(siblings)],
       ["Married / partner", names(known(p.partners))], ["Children", names(childrenOf(p))]]);
-    return `<h1>${esc(p.name)}</h1>
-      ${p.portrait ? `<img class="portrait" src="${esc(p.portrait)}" alt="${esc(p.name)}">` : ""}
-      ${details ? `<table class="record">${details}</table>` : ""}
-      ${p.story && !p.private ? `<h2>Notes</h2>${paragraphs(p.story)}` : ""}
-      ${pictures.length ? `<h2>Photographs</h2>${thumbs(pictures)}` : ""}
-      ${recordsOf(p).length ? `<h2>Records</h2>${recordList(recordsOf(p))}` : ""}
-      ${correction(p.name)}`;
+    const story = p.story && !p.private ? `<div class="story">${paragraphs(p.story)}</div>` : "";
+    const portrait = p.portrait ? `<img class="portrait" src="${esc(p.portrait)}" alt="${esc(p.name)}">` : "";
+    const record = `<div>${details ? `<table class="record">${details}</table>` : ""}${correction(p.name)}</div>`;
+    return page(p.name, `${story || portrait ? `<div class="cols"><div>${portrait}${story}</div>${record}</div>` : record}
+      ${pictures.length ? `<h2>Photographs</h2><div class="thumbs">${shots(pictures)}</div>` : ""}
+      ${recordsOf(p).length ? `<h2>Records</h2>${recordList(recordsOf(p))}` : ""}`);
   }
 
   function photosPage(from) {
-    return `<h1>Photographs</h1>
-      <form><label>Search: <input id="q" type="search"></label>
-        <label>Decade: <select id="when"><option value="">All</option>${decades.map(d => `<option${d === from ? " selected" : ""}>${d}</option>`).join("")}</select></label></form>
-      <p id="count" role="status"></p><div id="results"></div>`;
+    return page("Photographs", `<form><label>Search <input id="q" type="search" placeholder="A name, place or year"></label>
+        <label>Decade <select id="when"><option value="">All</option>${decades.map(d => `<option${d === from ? " selected" : ""}>${d}</option>`).join("")}</select></label></form>
+      <p id="count" role="status"></p><div id="results" class="thumbs"></div>`);
   }
 
   function filterPhotos() {
@@ -121,58 +120,52 @@
       return words.every(w => text.includes(w)) && (!from || decade(f) === from);
     });
     document.getElementById("count").textContent = list.length === 1 ? "1 photograph" : `${list.length} photographs`;
-    document.getElementById("results").innerHTML = thumbs(list);
+    document.getElementById("results").innerHTML = shots(list);
   }
 
-  const recordList = list => `<ul>${list.map(f => `<li><a href="#record-${esc(f.id)}">${esc(f.title)}</a></li>`).join("")}</ul>`;
-
-  function recordsPage() {
-    return `<h1>Records</h1><p>Census pages, certificates and other documents, oldest first.</p>${recordList(papers)}`;
-  }
+  const recordList = list => `<ul class="asks">${list.map(f => `<li><a href="#record-${esc(f.id)}">${esc(f.title)}</a></li>`).join("")}</ul>`;
+  const recordsPage = () => page("Records", `<p>Census pages, certificates and other documents, oldest first.</p>${recordList(papers)}`);
 
   // One photograph or record, with links to the ones before and after it.
   function item(list, id, kind, all) {
     const i = list.findIndex(f => f.id === id);
     if (i < 0) return missing();
     const f = list[i];
-    const step = (g, label) => g ? `<a href="#${kind}-${esc(g.id)}">${label}</a>` : label;
+    const step = (g, label) => g ? `<a href="#${kind}-${esc(g.id)}">${label}</a>` : `<span>${label}</span>`;
     const source = f.url?.startsWith("https://") ? `<a href="${esc(f.url)}">${esc(f.source)}</a>` : esc(f.source);
-    return `<h1>${esc(f.title)}</h1>
-      <p>${step(list[i - 1], "Previous")} | ${all} | ${step(list[i + 1], "Next")}</p>
-      <a href="${esc(f.src)}">${image(f, 'class="photo"')}</a>
-      <table class="record">${rows([["Date", esc(when(f))], ["Place", esc(f.place)], ["People", known(f.people).map(link).join("<br>")],
-        ["Notes", paragraphs(f.caption)], ["Source", source], ["Sent by", esc(f.from)]])}</table>
-      ${correction(f.title)}`;
+    return page(f.title, `<div class="steps">${step(list[i - 1], "Previous")}<a href="#${kind}s">${all}</a>${step(list[i + 1], "Next")}</div>
+      <div class="${kind === "record" ? "sheet" : "cols"}"><a href="${esc(f.src)}">${image(f, 'class="photo"')}</a>
+      <div><table class="record">${rows([["Date", esc(when(f))], ["Place", esc(f.place)], ["People", known(f.people).map(link).join("<br>")],
+        ["Notes", paragraphs(f.caption)], ["Source", source], ["Sent by", esc(f.from)]])}</table>${correction(f.title)}</div></div>`);
   }
 
-  const photo = id => item(album, id, "photo", '<a href="#photos">All photographs</a>');
-  const record = id => item(papers, id, "record", '<a href="#records">All records</a>');
+  const photo = id => item(album, id, "photo", "All photographs");
+  const record = id => item(papers, id, "record", "All records");
 
-  function historiesPage() {
-    return `<h1>Family Histories</h1><ul>${histories.map(h => `<li><a href="#history-${esc(h.id)}">${esc(h.title)}</a></li>`).join("")}</ul>`;
-  }
+  const historiesPage = () => page("Family histories", cards(histories));
 
   function history(id) {
     const h = histories.find(x => x.id === id);
     if (!h) return missing();
-    return `<h1>${esc(h.title)}</h1>${paragraphs(h.text)}
-      ${known(h.people).length ? `<h2>People</h2><p>${known(h.people).map(link).join("<br>")}</p>` : ""}
-      <p><a href="#histories">All family histories</a></p>`;
+    const pictures = album.filter(f => f.people?.length && f.people.every(x => h.people?.includes(x)));
+    return page(h.title, `<div class="cols"><div class="story">${paragraphs(h.text)}</div>
+      <div>${known(h.people).length ? `<table class="record">${rows([["People", known(h.people).map(link).join("<br>")]])}</table>` : ""}<p class="fix"><a href="#histories">All family histories</a></p></div></div>
+      ${pictures.length ? `<h2>Photographs</h2><div class="thumbs">${shots(pictures)}</div>` : ""}`);
   }
 
   function send() {
     const questions = ["Who is in the photo (left to right):", "When it was taken:", "Where it was taken:", "Anything else you know about it:", "Your name:"];
-    if (!email) return `<h1>Send Photos</h1><p>Soon you will be able to email your photographs and corrections to this archive. The address will be posted here.</p>
-      <p>In the meantime, please gather what you have. It helps to know:</p><ul>${questions.map(q => `<li>${q.slice(0, -1)}</li>`).join("")}</ul>`;
-    return `<h1>Send Photos</h1>
-      <p>Attach your photographs to an email and send them to:</p>
-      <p><b><a href="${mailto("Photos for the family archive", questions.flatMap(q => [q, ""]))}">${esc(email)}</a></b></p>
-      <p>Please include what you know:</p><ul>${questions.map(q => `<li>${q.slice(0, -1)}</li>`).join("")}</ul>
-      <p>A guess is fine, and so is leaving some out. Corrections to names and dates are welcome at the same address.</p>
-      <p>This site is public. Please ask living people before sending their photographs, and parents before sending any of children.</p>`;
+    const asks = `<ul class="asks">${questions.map(q => `<li>${q.slice(0, -1)}</li>`).join("")}</ul>`;
+    if (!email) return page("Send photos", `<p>Soon you will be able to email your photographs and corrections to this archive. The address will be posted here.</p>
+      <h2>In the meantime, gather what you have</h2><p>It helps to know:</p>${asks}`);
+    return page("Send photos", `<p>Attach your photographs to an email and send them to:</p>
+      <p class="mail"><a href="${mailto("Photos for the family archive", questions.flatMap(q => [q, ""]))}">${esc(email)}</a></p>
+      <h2>Please include what you know</h2>${asks}
+      <p class="fix">A guess is fine, and so is leaving some out. Corrections to names and dates are welcome at the same address.</p>
+      <p>This site is public. Please ask living people before sending their photographs, and parents before sending any of children.</p>`);
   }
 
-  const missing = () => `<h1>Page not found</h1><p><a href="#home">Return to the home page</a></p>`;
+  const missing = () => page("Page not found", `<p><a href="#home">Return to the home page</a></p>`);
 
   // Every page has its own #address, so it can be bookmarked or sent.
   const pages = { home, tree, people: peoplePage, person, histories: historiesPage, history, photos: photosPage, photo, records: recordsPage, record, send };
@@ -182,6 +175,7 @@
     let hash = "home";
     try { hash = decodeURIComponent(location.hash.slice(1)) || "home"; } catch { /* a damaged link opens the home page */ }
     const [, name, id] = hash.match(/^([a-z]+)(?:-(.+))?$/) || [];
+    document.body.dataset.page = name || "";
     main.innerHTML = (Object.hasOwn(pages, name ?? "") ? pages[name] : missing)(id);
     if (name === "photos") filterPhotos();
     document.querySelectorAll("nav a").forEach(a =>

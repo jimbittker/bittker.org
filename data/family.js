@@ -3,6 +3,15 @@ window.FAMILY = {
   // Where relatives send photos and corrections. While this is empty, the site says an address is coming soon.
   email: "",
 
+  // The photograph at the top of the home page.
+  cover: { src: "photos/hudson-river-from-hudson-ny-2024.jpg", w: 2550, h: 1414, alt: "The Hudson River winding past wooded hills, with mountains in the distance", credit: "The Hudson River from Hudson, New York, September 2024" },
+
+  // The family the home page opens with. The first photograph is shown large.
+  family: { title: "Jimmy and Lori Bittker", text: "And our three boys, Max, Sam and Jack.", people: ["jim", "lori", "max", "sam", "jack"], photos: ["jimmy-and-lori-family-2018-11", "jimmy-and-lori-family-2014"] },
+
+  // Older photographs shown further down the home page, by id. The first is shown large.
+  featured: ["sally-and-richard-wedding-1954", "eli-zelomek-selling-saturday-evening-post", "delores-arnoldi-in-the-cistern-1945", "1967-08-anna-and-sam-steklof-50th-anniversary", "abe-zelomek-portrait-undated"],
+
   // People under 70 are marked private: the site shows only their name and how they are related.
   people: [
     {"id": "yudel", "name": "Yudel Blakharzh", "died": "1912", "partners": ["bella"], "facts": [["Also known as", "Julius; the family later used Bittker"], ["Lived", "Aleksotas, near Kovno (now Kaunas), Lithuania"]], "story": "Yudel and Bella lived in or near Aleksotas, just south of Kovno, from at least the early 1860s. In the records their name is Blakharzh, a word for tinsmith.\n\nThey had six children. All but Keile came to the United States between 1880 and 1892. Besides David they were Elias, Nathan Wolf, Sophie, Keile and Isaac."},
@@ -30,7 +39,10 @@ window.FAMILY = {
     {"id": "richard", "name": "Richard \"Stretch\" Bittker", "born": "17 July 1931", "died": "10 January 2010", "parents": ["irving", "hortense"], "partners": ["sally"], "facts": [["Born in", "Rochester, New York"], ["Married", "23 May 1954, Rochester"], ["Served", "Corporal, US Army, Korean War"], ["Buried", "White Haven Memorial Park"]], "story": "Stretch stood 6 feet 6 inches tall, which explains the nickname. He spent the Korean War in Japan as an Army food inspector. He later rose to the top at A.L. Falk, and in later years worked as an airport driver and a parking attendant. He built shelves and decks in his workshop and kept old Novas running.\n\nHis obituary called him \"larger than life.\""},
     {"id": "mort", "name": "Morton Bittker", "born": "about 1936", "died": "29 September 2019", "parents": ["irving", "hortense"], "story": "Mort earned a law degree at Cornell in 1960 and practiced law in Rochester."},
     {"id": "amy", "name": "Amy Baker", "private": true, "parents": ["richard", "sally"]},
-    {"id": "jim", "name": "Jim Bittker", "private": true, "parents": ["richard", "sally"], "partners": ["lori"]},
+    {"id": "jim", "name": "Jimmy Bittker", "private": true, "parents": ["richard", "sally"], "partners": ["lori"]},
+    {"id": "max", "name": "Max Bittker", "parents": ["jim", "lori"], "private": true},
+    {"id": "sam", "name": "Sam Bittker", "parents": ["jim", "lori"], "private": true},
+    {"id": "jack", "name": "Jack Bittker", "parents": ["jim", "lori"], "private": true},
     {"id": "faye", "name": "Faye Bittker Rudnik", "private": true, "parents": ["richard", "sally"]},
     {"id": "mejlach", "name": "Mejlach Lejbko Załomek", "born": "1850", "partners": ["golda"], "facts": [["Born in", "Rajgród, Poland"], ["Married", "1869"]], "story": "The family lived in Rajgród, in northeast Poland."},
     {"id": "golda", "name": "Golda Rywka Pachciarska", "partners": ["mejlach"]},
@@ -86,6 +98,8 @@ window.FAMILY = {
   ],
 
   photos: [
+    {"id": "jimmy-and-lori-family-2018-11", "src": "photos/jimmy-and-lori-family-2018-11.jpg", "w": 2000, "h": 1333, "title": "Our family", "year": 2018, "date": "November 2018", "people": ["jim", "lori", "max", "sam", "jack"]},
+    {"id": "jimmy-and-lori-family-2014", "src": "photos/jimmy-and-lori-family-2014.jpg", "w": 1600, "h": 1413, "title": "Our family by the fire", "year": 2014, "people": ["jim", "lori", "max", "sam", "jack"]},
     {"id": "eli-zelomek-selling-saturday-evening-post", "src": "photos/eli-zelomek-selling-saturday-evening-post.jpg", "w": 1205, "h": 1600, "title": "Eli Zelomek selling the Saturday Evening Post", "people": ["eli"]},
     {"id": "eli-zelomek-baseball-uniform", "src": "photos/eli-zelomek-baseball-uniform.jpg", "w": 900, "h": 1600, "title": "Eli Zelomek in a baseball uniform", "people": ["eli"]},
     {"id": "abe-zelomek-portrait-undated", "src": "photos/abe-zelomek-portrait-undated.jpg", "w": 1236, "h": 1600, "title": "Abe Zelomek", "people": ["abe-z"]},

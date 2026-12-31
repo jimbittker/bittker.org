@@ -4,7 +4,7 @@ import vm from "node:vm";
 
 const window = {};
 vm.runInNewContext(readFileSync("data/family.js", "utf8"), { window });
-const { people, photos, records = [], histories = [], email } = window.FAMILY;
+const { people, photos, records = [], histories = [], featured = [], family, cover, email } = window.FAMILY;
 const problems = [];
 const yearIn = date => Number(String(date ?? "").match(/\d{4}/)?.[0]);
 const ids = new Set(people.map(p => p.id));
@@ -33,6 +33,9 @@ for (const p of people) {
   }
   if (p.portrait && !existsSync(p.portrait)) problems.push(`${p.id}: ${p.portrait} does not exist`);
 }
+refs("family", "people", family?.people);
+for (const id of [...featured, ...(family?.photos ?? [])]) if (!photos.some(f => f.id === id)) problems.push(`The home page names "${id}", which is not in the list of photos`);
+if (cover && !existsSync(cover.src)) problems.push(`cover: ${cover.src} does not exist`);
 for (const h of histories) refs(h.id, "people", h.people);
 for (const f of [...photos, ...records]) {
   refs(f.id, "people", f.people);

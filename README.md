@@ -1,6 +1,6 @@
 # bittker.org
 
-The Bittker Family Archive: a family tree, records of people and photographs. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
+The Bittker Family: a home page for Jimmy and Lori Bittker's family, with a family tree, histories, records and photographs. It is a plain static website with no build step and no server: GitHub Pages publishes the `main` branch as it is.
 
 - `data/family.js` holds every person and photo, and the address that relatives email. This is the file to edit.
 - `photos/` holds the pictures, and `records/` the scanned documents.
@@ -43,6 +43,10 @@ Census pages, certificates and other documents go in `records/`, with a line in 
 ## Add a family history
 
 Add a line to `histories` with an `id`, a `title`, the `text` (a blank line starts a new paragraph) and the `people` it mentions.
+
+## Change the home page
+
+In `data/family.js`, `cover` is the large photograph at the top, `family` is the family shown below it, and `featured` lists the ids of the older photographs further down.
 
 ## Check it
 
