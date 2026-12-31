@@ -20,7 +20,9 @@ Add a line to `people` in `data/family.js`:
 
 `parents` and `partners` use other people's ids. List partners on both people. The tree works out children and siblings.
 
-For anyone under 70, write `private: true` and leave out dates, story and portrait. The site then shows only their name and how they are related.
+For anyone under 70, write `private: true` and leave out dates and facts. Add a portrait, story or links for a living person only if they are happy for it to be public. Without them the site shows only their name and how they are related.
+
+Brothers, sisters and first cousins are worked out from `parents`, so a new relative only needs that. `story` is text for the person's page, and `links` adds web links to it: `links: [["Wedding album", "https://..."]]`.
 
 ## Add a photo
 
@@ -46,7 +48,7 @@ Add a line to `histories` with an `id`, a `title`, the `text` (a blank line star
 
 ## Change the home page
 
-In `data/family.js`, `cover` is the large photograph at the top, `family` is the family shown below it, and `featured` lists the ids of the older photographs further down.
+In `data/family.js`, `cover` is the large photograph at the top, `family` is the family shown below it, with a portrait each from `people` and the two families they come from, and `featured` lists the ids of the older photographs further down.
 
 ## Check it
 

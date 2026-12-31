@@ -6,13 +6,14 @@ window.FAMILY = {
   // The photograph at the top of the home page.
   cover: { src: "photos/hudson-river-from-hudson-ny-2024.jpg", w: 2550, h: 1414, alt: "The Hudson River winding past wooded hills, with mountains in the distance", credit: "The Hudson River from Hudson, New York, September 2024" },
 
-  // The family the home page opens with. The first photograph is shown large.
-  family: { title: "Jimmy and Lori Bittker", text: "And our three boys, Max, Sam and Jack.", people: ["jim", "lori", "max", "sam", "jack"], photos: ["jimmy-and-lori-family-2018-11", "jimmy-and-lori-family-2014"] },
+  // The family the home page opens with, each with a portrait. `sides` are the two families they come from, each with a photograph.
+  family: { title: "Jimmy and Lori Bittker", text: "And our three boys, Max, Sam and Jack.", people: ["jim", "lori", "max", "sam", "jack"], photos: ["jimmy-and-lori-family-2018-11", "jimmy-and-lori-family-2014"],
+    sides: [{ person: "jim", title: "Jimmy's family", photo: "sally-and-richard-wedding-1954" }, { person: "lori", title: "Lori's family", photo: "delores-arnoldi-by-the-bridge" }] },
 
   // Older photographs shown further down the home page, by id. The first is shown large.
-  featured: ["sally-and-richard-wedding-1954", "eli-zelomek-selling-saturday-evening-post", "delores-arnoldi-in-the-cistern-1945", "1967-08-anna-and-sam-steklof-50th-anniversary", "abe-zelomek-portrait-undated"],
+  featured: ["sally-and-richard-going-steady-1952", "eli-zelomek-selling-saturday-evening-post", "delores-arnoldi-in-the-cistern-1945", "1967-08-anna-and-sam-steklof-50th-anniversary", "abe-zelomek-portrait-undated"],
 
-  // People under 70 are marked private: the site shows only their name and how they are related.
+  // People under 70 are marked private: the site shows no dates or facts for them.
   people: [
     {"id": "yudel", "name": "Yudel Blakharzh", "died": "1912", "partners": ["bella"], "facts": [["Also known as", "Julius; the family later used Bittker"], ["Lived", "Aleksotas, near Kovno (now Kaunas), Lithuania"]], "story": "Yudel and Bella lived in or near Aleksotas, just south of Kovno, from at least the early 1860s. In the records their name is Blakharzh, a word for tinsmith.\n\nThey had six children. All but Keile came to the United States between 1880 and 1892. Besides David they were Elias, Nathan Wolf, Sophie, Keile and Isaac."},
     {"id": "bella", "name": "Bella Leibovich", "partners": ["yudel"]},
@@ -36,13 +37,16 @@ window.FAMILY = {
     {"id": "lena", "name": "Lena Bittker", "born": "May 1882", "parents": ["david", "hannah"]},
     {"id": "boris", "name": "Boris Bittker", "born": "1916", "died": "8 September 2005", "parents": ["albert"], "facts": [["Married", "Anne Stern"]], "story": "Boris taught at Yale Law School and wrote The Case for Black Reparations (1973). Toni Morrison edited it at Random House."},
     {"id": "david-a", "name": "David Arthur Bittker", "born": "about 1927", "died": "16 November 2015", "parents": ["irving", "hortense"], "story": "David earned a doctorate in physical chemistry at Rochester in 1953 and spent forty years at NASA's Lewis center."},
+    {"id": "melissa", "name": "Melissa Bittker", "private": true, "parents": ["david-a"]},
+    {"id": "beth", "name": "Beth Bittker Shuttleworth", "private": true, "parents": ["david-a"]},
     {"id": "richard", "name": "Richard \"Stretch\" Bittker", "born": "17 July 1931", "died": "10 January 2010", "parents": ["irving", "hortense"], "partners": ["sally"], "facts": [["Born in", "Rochester, New York"], ["Married", "23 May 1954, Rochester"], ["Served", "Corporal, US Army, Korean War"], ["Buried", "White Haven Memorial Park"]], "story": "Stretch stood 6 feet 6 inches tall, which explains the nickname. He spent the Korean War in Japan as an Army food inspector. He later rose to the top at A.L. Falk, and in later years worked as an airport driver and a parking attendant. He built shelves and decks in his workshop and kept old Novas running.\n\nHis obituary called him \"larger than life.\""},
     {"id": "mort", "name": "Morton Bittker", "born": "about 1936", "died": "29 September 2019", "parents": ["irving", "hortense"], "story": "Mort earned a law degree at Cornell in 1960 and practiced law in Rochester."},
+    {"id": "holly", "name": "Holly Bittker Boker", "private": true, "parents": ["mort"]},
     {"id": "amy", "name": "Amy Baker", "private": true, "parents": ["richard", "sally"]},
-    {"id": "jim", "name": "Jimmy Bittker", "private": true, "parents": ["richard", "sally"], "partners": ["lori"]},
-    {"id": "max", "name": "Max Bittker", "parents": ["jim", "lori"], "private": true},
-    {"id": "sam", "name": "Sam Bittker", "parents": ["jim", "lori"], "private": true},
-    {"id": "jack", "name": "Jack Bittker", "parents": ["jim", "lori"], "private": true},
+    {"id": "jim", "name": "Jimmy Bittker", "private": true, "portrait": "photos/portrait-jimmy.jpg", "parents": ["richard", "sally"], "partners": ["lori"]},
+    {"id": "max", "name": "Max Bittker", "parents": ["jim", "lori"], "private": true, "portrait": "photos/portrait-max.jpg"},
+    {"id": "sam", "name": "Sam Bittker", "parents": ["jim", "lori"], "private": true, "portrait": "photos/portrait-sam.jpg"},
+    {"id": "jack", "name": "Jack Bittker", "parents": ["jim", "lori"], "private": true, "portrait": "photos/portrait-jack.jpg"},
     {"id": "faye", "name": "Faye Bittker Rudnik", "private": true, "parents": ["richard", "sally"]},
     {"id": "mejlach", "name": "Mejlach Lejbko Załomek", "born": "1850", "partners": ["golda"], "facts": [["Born in", "Rajgród, Poland"], ["Married", "1869"]], "story": "The family lived in Rajgród, in northeast Poland."},
     {"id": "golda", "name": "Golda Rywka Pachciarska", "partners": ["mejlach"]},
@@ -64,13 +68,23 @@ window.FAMILY = {
     {"id": "arline", "name": "Arline Pearlman Zelomek", "born": "6 November 1905", "died": "23 April 1955", "partners": ["eli"], "facts": [["Born in", "Russia"]], "story": "She was named Ida Rose, disliked the name and chose Arline instead. She was the oldest of ten. Her mother died when she was two and a half, and she left school after eighth grade because she was needed at home."},
     {"id": "estelle", "name": "Estelle Zelomek Kramer", "born": "4 March 1902", "died": "30 August 1987", "parents": ["allie", "sarah"], "facts": [["Married", "Bert Kramer"]]},
     {"id": "jean", "name": "Jean Zelomek Phillips", "born": "16 September 1926", "died": "15 February 2019", "parents": ["eli", "arline"], "partners": ["sheldon"], "facts": [["Born in", "Rochester, New York"], ["Married", "18 August 1951"]], "story": "Jean took a degree at Purdue in 1948 and became an elementary school teacher.\n\nThe day after the wedding she and Sheldon set off for China Lake, California, where he had a job at the naval test station. Sheldon worried how Jean would take to the desert, so he brought her in at night, when the lights were beautiful. In the morning she looked out of the trailer window and saw nothing but cacti. She stuck with it."},
+    {"id": "susan", "name": "Susan Gorin", "private": true, "parents": ["jean", "sheldon"]},
+    {"id": "sherry", "name": "Sherry Phillips", "private": true, "parents": ["jean", "sheldon"]},
+    {"id": "arline-c", "name": "Arline Conigliaro", "private": true, "parents": ["jean", "sheldon"]},
+    {"id": "lisa", "name": "Lisa Phillips", "private": true, "parents": ["jean", "sheldon"]},
     {"id": "sheldon", "name": "Sheldon Phillips", "born": "1925", "died": "8 January 2013", "partners": ["jean"]},
     {"id": "sally", "name": "Sally Zelomek Bittker", "born": "28 February 1934", "died": "7 July 2012", "parents": ["eli", "arline"], "partners": ["richard"], "facts": [["Born in", "Rochester, New York"], ["Married", "23 May 1954, Rochester"]], "story": "Sally opened the Big & Beautiful Bootery, stores that carried shoes for tall women. At Brighton High School her team won the interclass basketball championship in 1952.\n\nHer obituary said that she \"always had a joke and kind word for everyone.\" Her marker reads \"A Woman of Valor.\""},
     {"id": "jonas", "name": "Jonas Pearson", "partners": ["maria"], "facts": [["Born in", "Sweden"]], "story": "Jonas and Maria lived in Lengby, Minnesota. A visitor who had known the family in Sweden wrote in 1934 that Russell sang like his father."},
     {"id": "maria", "name": "Maria Christofferson Pearson", "partners": ["jonas"], "facts": [["Married", "1906, Polk County, Minnesota"]]},
     {"id": "russell", "name": "Russell Pearson", "born": "20 October 1922", "died": "2 November 2012", "parents": ["jonas", "maria"], "partners": ["delores"], "facts": [["Born in", "Lengby, Minnesota"], ["Married", "29 July 1950, Hennepin County, Minnesota"], ["Served", "Sergeant, US Army Air Forces, Second World War"], ["Buried", "Fort Snelling National Cemetery"]], "story": "Russell graduated from Fosston High School in 1941. In the war he was a radio operator and gunner on a B-24 in the Aleutian Islands. He then spent 32 years maintaining Minneapolis schools. He wrote poetry, played the harmonica and tended Delores's roses."},
     {"id": "delores", "name": "Delores Arnoldi Pearson", "born": "30 August 1930", "died": "21 October 2019", "parents": ["michael-a", "mammie"], "partners": ["russell"], "facts": [["Born in", "Sanborn, Minnesota"], ["Buried", "Fort Snelling National Cemetery"]], "story": "Delores was the youngest of seven children, and she raised seven of her own. She worked evenings at Gabberts, eventually in management. Grandma Dee hosted the family on Christmas Eve."},
-    {"id": "lori", "name": "Lori Pearson Bittker", "private": true, "parents": ["russell", "delores"], "partners": ["jim"]},
+    {"id": "lori", "name": "Lori Pearson Bittker", "private": true, "portrait": "photos/portrait-lori.jpg", "parents": ["russell", "delores"], "partners": ["jim"]},
+    {"id": "larry", "name": "Larry Pearson", "private": true, "parents": ["russell", "delores"]},
+    {"id": "mary-jo", "name": "Mary Jo Pearson", "private": true, "parents": ["russell", "delores"]},
+    {"id": "thomas", "name": "Thomas Pearson", "private": true, "parents": ["russell", "delores"]},
+    {"id": "jeff", "name": "Jeff Pearson", "private": true, "parents": ["russell", "delores"]},
+    {"id": "patricia", "name": "Patricia Pearson", "private": true, "parents": ["russell", "delores"]},
+    {"id": "michael", "name": "Michael Pearson", "private": true, "parents": ["russell", "delores"]},
     {"id": "michael-a", "name": "Michael Arnoldi", "born": "about 1875", "partners": ["mammie"], "facts": [["Married", "21 November 1905, Brown County, Minnesota"]], "story": "Michael and Mammie farmed in Redwood County, Minnesota, and by 1940 owned their home in Sanborn."},
     {"id": "mammie", "name": "Margaret \"Mammie\" Fiebiger Arnoldi", "born": "13 July 1887", "died": "6 May 1978", "partners": ["michael-a"], "story": "German was the language of her childhood. She married at eighteen and had seven children."},
     {"id": "gertrude", "name": "Gertrude Arnoldi Moody", "born": "19 July 1906", "parents": ["michael-a", "mammie"]},
