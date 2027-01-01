@@ -1,7 +1,7 @@
 // Everything the site shows comes from this file. See README.md for how to change it.
 window.FAMILY = {
   // Where relatives send photos and corrections. While this is empty, the site says an address is coming soon.
-  email: "",
+  email: "jim.bittker@gmail.com",
 
   // The photograph at the top of the home page.
   cover: { src: "photos/hudson-river-from-hudson-ny-2024.jpg", w: 2550, h: 1414, alt: "The Hudson River winding past wooded hills, with mountains in the distance", credit: "The Hudson River from Hudson, New York, September 2024" },
