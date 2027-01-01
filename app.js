@@ -56,13 +56,12 @@
 
   function home() {
     const chosen = featured.map(id => album.find(f => f.id === id)).filter(Boolean);
-    const faces = known(family?.people).map(p => `<a href="#person-${esc(p.id)}">${p.portrait ? `<img src="${esc(p.portrait)}" alt="">` : ""}<b>${esc(p.name.split(" ")[0])}</b></a>`).join("");
     const ours = (family?.photos || []).map(id => album.find(f => f.id === id)).filter(Boolean);
     const picks = chosen.length ? chosen : album.slice(0, 5);
     return `<section class="cover">${cover ? `<img src="${esc(cover.src)}" alt="${esc(cover.alt)}" width="${+cover.w}" height="${+cover.h}">` : ""}
         <div class="lead"><h1>${esc(family?.title ?? SITE)}</h1><p>${esc(family?.text ?? "Our family tree, records and photographs, gathered in one place.")}</p></div>${cover?.credit ? `<small>${esc(cover.credit)}</small>` : ""}</section>
-      ${faces ? `<section class="band"><h2>Our family</h2><div class="faces">${faces}</div></section>` : ""}
-      ${ours.length ? `<section class="band pair">${shots(ours)}</section>` : ""}
+      ${ours.length ? `<section class="band"><h2>Our family</h2><div class="pair">${ours.map(f => `<div><a href="#photo-${esc(f.id)}">${image(f, "")}</a>
+        <p class="names">${known(f.people).map(p => `<a href="#person-${esc(p.id)}">${esc(p.name.split(" ")[0])}</a>`).join("")}</p></div>`).join("")}</div></section>` : ""}
       ${sides()}
       <section class="band"><div class="head"><h2>Where we come from</h2><a href="#tree">Explore the family tree</a></div>
         ${cards(histories.slice(0, 3))}${histories.length > 3 ? `<p class="more"><a href="#histories">All ${histories.length} family histories</a></p>` : ""}</section>

@@ -48,7 +48,7 @@ Add a line to `histories` with an `id`, a `title`, the `text` (a blank line star
 
 ## Change the home page
 
-In `data/family.js`, `cover` is the large photograph at the top, `family` is the family shown below it, with a portrait each from `people` and the two families they come from, and `featured` lists the ids of the older photographs further down.
+In `data/family.js`, `cover` is the large photograph at the top, `family` is the family shown below it, with its photographs, a link to each person in them, and the two families they come from, and `featured` lists the ids of the older photographs further down.
 
 ## Check it
 

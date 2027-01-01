@@ -6,8 +6,8 @@ window.FAMILY = {
   // The photograph at the top of the home page.
   cover: { src: "photos/hudson-river-from-hudson-ny-2024.jpg", w: 2550, h: 1414, alt: "The Hudson River winding past wooded hills, with mountains in the distance", credit: "The Hudson River from Hudson, New York, September 2024" },
 
-  // The family the home page opens with, each with a portrait. `sides` are the two families they come from, each with a photograph.
-  family: { title: "Jimmy and Lori Bittker", text: "And our three boys, Max, Sam and Jack.", people: ["jim", "lori", "max", "sam", "jack"], photos: ["jimmy-and-lori-family-2018-11", "jimmy-and-lori-family-2014"],
+  // The family the home page opens with, with its photographs. `sides` are the two families they come from, each with a photograph.
+  family: { title: "Jimmy and Lori Bittker", text: "And our three boys, Max, Sam and Jack.", people: ["jim", "lori", "max", "sam", "jack"], photos: ["jimmy-and-lori-by-the-river", "max-sam-and-jack-as-boys"],
     sides: [{ person: "jim", title: "Jimmy's family", photo: "sally-and-richard-wedding-1954" }, { person: "lori", title: "Lori's family", photo: "delores-arnoldi-by-the-bridge" }] },
 
   // Older photographs shown further down the home page, by id. The first is shown large.
@@ -112,6 +112,8 @@ window.FAMILY = {
   ],
 
   photos: [
+    {"id": "jimmy-and-lori-by-the-river", "src": "photos/jimmy-and-lori-by-the-river.jpg", "w": 2000, "h": 1500, "title": "Jimmy and Lori", "people": ["jim", "lori"]},
+    {"id": "max-sam-and-jack-as-boys", "src": "photos/max-sam-and-jack-as-boys.jpg", "w": 2000, "h": 1506, "title": "Max, Sam and Jack", "people": ["max", "sam", "jack"]},
     {"id": "jimmy-and-lori-family-2018-11", "src": "photos/jimmy-and-lori-family-2018-11.jpg", "w": 2000, "h": 1333, "title": "Our family", "year": 2018, "date": "November 2018", "people": ["jim", "lori", "max", "sam", "jack"]},
     {"id": "jimmy-and-lori-family-2014", "src": "photos/jimmy-and-lori-family-2014.jpg", "w": 1600, "h": 1413, "title": "Our family by the fire", "year": 2014, "people": ["jim", "lori", "max", "sam", "jack"]},
     {"id": "eli-zelomek-selling-saturday-evening-post", "src": "photos/eli-zelomek-selling-saturday-evening-post.jpg", "w": 1205, "h": 1600, "title": "Eli Zelomek selling the Saturday Evening Post", "people": ["eli"]},

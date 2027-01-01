@@ -56,12 +56,10 @@ nav a[aria-current] { border-color: var(--gold) }
 .shot span { color: var(--soft) }
 .woods { background: var(--woods); color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 8vw; align-items: center }
 
-.faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; margin-top: 28px }
-.faces a { text-decoration: none; font-size: clamp(20px, 1.9vw, 26px); font-weight: 600 }
-.faces img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 6px; margin-bottom: 10px }
-.faces b { font-weight: 600; border-bottom: 3px solid var(--gold) }
-.pair { display: grid; grid-template-columns: 1.7fr 1.29fr; gap: 22px }
-.pair .shot img { aspect-ratio: auto }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 22px; margin-top: 28px }
+.pair img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 30%; border-radius: 6px }
+.names { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 8px 0 0; font-size: clamp(20px, 1.9vw, 26px); font-weight: 600 }
+.names a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(28px, 5vw, 72px) }
 .sides img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 14%; border-radius: 6px; margin-bottom: 22px }
 .sides h3 { margin: 22px 0 4px; font-size: 16px; font-weight: 500; color: var(--soft) }
@@ -122,9 +120,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 footer p { margin: 0 }
 
 @media (max-width: 760px) {
-  .faces { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 14px }
-  .faces a { grid-column: span 2 }
-  .faces a:nth-child(-n+2) { grid-column: span 3 }
   .sides, .pair, .cols, .woods, .chapters { grid-template-columns: minmax(0, 1fr) }
   .spread { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .spread .shot:first-child { grid-area: auto / span 2 }
